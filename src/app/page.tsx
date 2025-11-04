@@ -31,17 +31,20 @@ export default function Home() {
             Join the ThriftSwap community and give your pre-loved items a new life.
           </p>
           <div className="mt-8 w-full max-w-lg">
-            <div className="relative">
-              <Input
-                type="search"
-                placeholder="Search for anything..."
-                className="h-12 pl-4 pr-12 text-foreground"
-              />
-              <Button type="submit" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10">
-                <Search className="h-5 w-5" />
-                <span className="sr-only">Search</span>
-              </Button>
-            </div>
+            <form>
+              <div className="relative">
+                <Input
+                  type="search"
+                  name="query"
+                  placeholder="Search for anything..."
+                  className="h-12 pl-4 pr-12 text-foreground"
+                />
+                <Button type="submit" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10">
+                  <Search className="h-5 w-5" />
+                  <span className="sr-only">Search</span>
+                </Button>
+              </div>
+            </form>
           </div>
         </div>
       </section>
