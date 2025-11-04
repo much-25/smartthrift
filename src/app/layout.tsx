@@ -5,7 +5,7 @@ import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'ThriftSwap',
+  title: 'SmartThrifting',
   description: 'Barter your items with a vibrant community.',
 };
 

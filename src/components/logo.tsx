@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link href="/" className={cn("flex items-center gap-2 text-xl font-headline font-bold text-primary", className)}>
       <Handshake className="h-6 w-6" />
-      <span>ThriftSwap</span>
+      <span>SmartThrifting</span>
     </Link>
   );
 }
