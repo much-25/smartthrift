@@ -85,7 +85,7 @@ export default function Home() {
             Trade, Don't Trash
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl font-body drop-shadow-md">
-            Join the ThriftSwap community and give your pre-loved items a new life.
+            Join the SmartThrifting community and give your pre-loved items a new life.
           </p>
           <div className="mt-8 w-full max-w-lg">
             <form onSubmit={handleSearchSubmit}>
