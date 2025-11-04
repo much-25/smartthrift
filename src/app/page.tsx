@@ -9,6 +9,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ItemCard } from '@/components/item-card';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import type { Item } from '@/lib/types';
 
 export default function Home() {
@@ -18,10 +20,12 @@ export default function Home() {
 
   const searchQuery = searchParams.get('query') || '';
   const categoryQuery = searchParams.get('category') || 'All';
+  const distanceQuery = searchParams.get('distance') === 'true';
 
   const [displayedItems, setDisplayedItems] = useState<Item[]>([]);
   const [inputValue, setInputValue] = useState(searchQuery);
   const [selectedCategory, setSelectedCategory] = useState(categoryQuery);
+  const [distanceFilter, setDistanceFilter] = useState(distanceQuery);
 
   useEffect(() => {
     let filtered = allItems;
@@ -36,31 +40,47 @@ export default function Home() {
     if (selectedCategory !== 'All') {
       filtered = filtered.filter(item => item.category === selectedCategory);
     }
+
+    if(distanceFilter) {
+      // This is a mock filter. In a real app, you'd calculate distance.
+      // For now, let's just show items from user1 and user3 as "nearby".
+      const nearbyUserIds = ['user1', 'user3'];
+      filtered = filtered.filter(item => nearbyUserIds.includes(item.ownerId));
+    }
     
     setDisplayedItems(filtered);
     setInputValue(searchQuery);
     setSelectedCategory(categoryQuery);
+    setDistanceFilter(distanceQuery);
 
-  }, [searchQuery, categoryQuery, selectedCategory]);
+  }, [searchQuery, categoryQuery, distanceQuery]);
 
   const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    updateUrlParams(inputValue, selectedCategory);
+    updateUrlParams(inputValue, selectedCategory, distanceFilter);
   };
   
   const handleCategoryClick = (category: string) => {
     const newCategory = category === selectedCategory ? 'All' : category;
     setSelectedCategory(newCategory);
-    updateUrlParams(inputValue, newCategory);
+    updateUrlParams(inputValue, newCategory, distanceFilter);
   };
 
-  const updateUrlParams = (query: string, category: string) => {
+  const handleDistanceChange = (checked: boolean) => {
+    setDistanceFilter(checked);
+    updateUrlParams(inputValue, selectedCategory, checked);
+  };
+
+  const updateUrlParams = (query: string, category: string, distance: boolean) => {
     const params = new URLSearchParams();
     if (query) {
       params.set('query', query);
     }
     if (category && category !== 'All') {
       params.set('category', category);
+    }
+    if (distance) {
+      params.set('distance', 'true');
     }
     router.push(`/?${params.toString()}`);
   }
@@ -113,7 +133,7 @@ export default function Home() {
           <h2 className="text-3xl font-headline text-center mb-4">
             {searchQuery ? `Results for "${searchQuery}"` : 'Latest Listings'}
           </h2>
-          <div className="flex justify-center mb-8">
+          <div className="flex flex-col items-center mb-8 gap-4">
             <div className="flex flex-wrap gap-2 justify-center">
               {categories.map((category) => (
                 <Button 
@@ -124,6 +144,10 @@ export default function Home() {
                   {category}
                 </Button>
               ))}
+            </div>
+            <div className="flex items-center space-x-2">
+              <Switch id="distance-filter" checked={distanceFilter} onCheckedChange={handleDistanceChange} />
+              <Label htmlFor="distance-filter">Filter by distance (under 30km)</Label>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
