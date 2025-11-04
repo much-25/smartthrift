@@ -1,13 +1,43 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Search } from 'lucide-react';
-import { items, categories } from '@/lib/placeholder-data';
+import { items as allItems, categories } from '@/lib/placeholder-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ItemCard } from '@/components/item-card';
+import type { Item } from '@/lib/types';
 
 export default function Home() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-image');
+
+  const searchQuery = searchParams.get('query') || '';
+  const [displayedItems, setDisplayedItems] = useState<Item[]>(allItems);
+  const [inputValue, setInputValue] = useState(searchQuery);
+
+  useEffect(() => {
+    if (searchQuery) {
+      const filtered = allItems.filter(item =>
+        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      setDisplayedItems(filtered);
+    } else {
+      setDisplayedItems(allItems);
+    }
+    setInputValue(searchQuery);
+  }, [searchQuery]);
+
+  const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const newPath = inputValue ? `/?query=${encodeURIComponent(inputValue)}` : '/';
+    router.push(newPath);
+  };
 
   return (
     <div className="flex flex-col">
@@ -31,13 +61,15 @@ export default function Home() {
             Join the ThriftSwap community and give your pre-loved items a new life.
           </p>
           <div className="mt-8 w-full max-w-lg">
-            <form>
+            <form onSubmit={handleSearchSubmit}>
               <div className="relative">
                 <Input
                   type="search"
                   name="query"
                   placeholder="Search for anything..."
                   className="h-12 pl-4 pr-12 text-foreground"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
                 />
                 <Button type="submit" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10">
                   <Search className="h-5 w-5" />
@@ -51,7 +83,9 @@ export default function Home() {
 
       <section className="py-12 md:py-20">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-headline text-center mb-4">Latest Listings</h2>
+          <h2 className="text-3xl font-headline text-center mb-4">
+            {searchQuery ? `Results for "${searchQuery}"` : 'Latest Listings'}
+          </h2>
           <div className="flex justify-center mb-8">
             <div className="flex flex-wrap gap-2 justify-center">
               {categories.map((category) => (
@@ -62,9 +96,15 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {items.map((item) => (
-              <ItemCard key={item.id} item={item} />
-            ))}
+            {displayedItems.length > 0 ? (
+              displayedItems.map((item) => (
+                <ItemCard key={item.id} item={item} />
+              ))
+            ) : (
+              <p className="col-span-full text-center text-muted-foreground">
+                No items found matching your search.
+              </p>
+            )}
           </div>
         </div>
       </section>
