@@ -1,10 +1,10 @@
 {
   "placeholderImages": [
     {
-      "id": "vintage-camera",
-      "description": "A classic film camera on a wooden table.",
-      "imageUrl": "https://images.unsplash.com/photo-1495121553079-4c61bcce1894?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aW50YWdlJTIwY2FtZXJhfGVufDB8fHx8MTc2MjI3MzM0MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "vintage camera"
+      "id": "ipad",
+      "description": "An Apple iPad on a clean desk.",
+      "imageUrl": "https://images.unsplash.com/photo-1585786463804-9be77e2cb993?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpUGFkJTIwZGVza3xlbnwwfHx8fDE3NjIyNzYyNTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iPad desk"
     },
     {
       "id": "acoustic-guitar",
@@ -19,16 +19,16 @@
       "imageHint": "road bike"
     },
     {
-      "id": "book-stack",
-      "description": "A stack of old, hardcover books.",
-      "imageUrl": "https://images.unsplash.com/photo-1570084481076-c126a75515c9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdGFjayUyMGJvb2tzfGVufDB8fHx8MTc2MjIwMTc1MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "stack books"
+      "id": "physics-textbook",
+      "description": "A physics textbook open on a table.",
+      "imageUrl": "https://images.unsplash.com/photo-1708011271935-3e109df56fe0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwaHlzaWNzJTIwYm9va3xlbnwwfHx8fDE3NjIyNjI4Mzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "physics book"
     },
     {
-      "id": "desk-lamp",
-      "description": "A stylish modern desk lamp.",
-      "imageUrl": "https://images.unsplash.com/photo-1621177555452-bedbe4c28879?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkZXNrJTIwbGFtcHxlbnwwfHx8fDE3NjIxOTQzODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "desk lamp"
+      "id": "maths-textbook",
+      "description": "A maths textbook with glasses on it.",
+      "imageUrl": "https://images.unsplash.com/photo-1754304342447-82dabf632a8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYXRocyUyMGJvb2t8ZW58MHx8fHwxNzYyMjc2MjUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "maths book"
     },
     {
       "id": "mid-century-chair",
@@ -69,7 +69,7 @@
     {
       "id": "user-avatar-4",
       "description": "Portrait of a person.",
-      "imageUrl": "https://images.unsplash.com/photo-1535643302794-19c3804b874b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMTg3MjcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1535643302794-19c3804b874b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMTg3MjcwfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
