@@ -60,14 +60,14 @@ export const users: User[] = [
 ];
 
 export const items: Item[] = [
-  { id: '1', name: 'Vintage Film Camera', description: 'A fully functional 35mm film camera from the 80s. Perfect for enthusiasts and collectors. Comes with a standard 50mm lens.', category: 'Electronics', imageId: 'vintage-camera', ownerId: 'user1' },
-  { id: '2', name: 'Acoustic Guitar', description: 'A beautiful dreadnought acoustic guitar with a warm, rich tone. Minor wear and tear but plays perfectly. New strings recently fitted.', category: 'Musical Instruments', imageId: 'acoustic-guitar', ownerId: 'user2' },
-  { id: '3', name: 'Road Bicycle', description: 'A lightweight aluminum frame road bike. 21-speed Shimano gears. Great for commuting or fitness. Suitable for riders 5\'8" to 6\'0".', category: 'Vehicles', imageId: 'road-bike', ownerId: 'user3' },
-  { id: '4', name: 'Classic Novels Collection', description: 'A set of 10 classic hardcover novels, including works by Dickens, Austen, and Tolstoy. In good condition.', category: 'Books', imageId: 'book-stack', ownerId: 'user1' },
-  { id: '5', name: 'Minimalist Desk Lamp', description: 'A sleek, modern LED desk lamp with adjustable brightness. Barely used, in like-new condition. Provides excellent, non-glare light.', category: 'Home Goods', imageId: 'desk-lamp', ownerId: 'user4' },
-  { id: '6', name: 'Mid-Century Armchair', description: 'An iconic mid-century modern armchair with original upholstery. A statement piece for any living room. Solid wood frame.', category: 'Furniture', imageId: 'mid-century-chair', ownerId: 'user2' },
-  { id: '7', name: 'Floral Summer Dress', description: 'A light and airy floral summer dress, size M. Worn only a few times. Perfect for warm weather.', category: 'Apparel', imageId: 'summer-dress', ownerId: 'user3' },
-  { id: '8', name: 'Monstera Deliciosa Plant', description: 'A healthy, large Monstera Deliciosa (Swiss Cheese Plant) in a stylish ceramic pot. Easy to care for and a beautiful addition to any space.', category: 'Garden', imageId: 'house-plant', ownerId: 'user4' },
+  { id: '1', name: 'Vintage Film Camera', description: 'A fully functional 35mm film camera from the 80s. Perfect for enthusiasts and collectors. Comes with a standard 50mm lens.', category: 'electronics', imageId: 'vintage-camera', ownerId: 'user1' },
+  { id: '2', name: 'Acoustic Guitar', description: 'A beautiful dreadnought acoustic guitar with a warm, rich tone. Minor wear and tear but plays perfectly. New strings recently fitted.', category: 'electronics', imageId: 'acoustic-guitar', ownerId: 'user2' },
+  { id: '3', name: 'Road Bicycle', description: 'A lightweight aluminum frame road bike. 21-speed Shimano gears. Great for commuting or fitness. Suitable for riders 5\'8" to 6\'0".', category: 'vehicles', imageId: 'road-bike', ownerId: 'user3' },
+  { id: '4', name: 'Classic Novels Collection', description: 'A set of 10 classic hardcover novels, including works by Dickens, Austen, and Tolstoy. In good condition.', category: 'book', imageId: 'book-stack', ownerId: 'user1' },
+  { id: '5', name: 'Minimalist Desk Lamp', description: 'A sleek, modern LED desk lamp with adjustable brightness. Barely used, in like-new condition. Provides excellent, non-glare light.', category: 'electronics', imageId: 'desk-lamp', ownerId: 'user4' },
+  { id: '6', name: 'Mid-Century Armchair', description: 'An iconic mid-century modern armchair with original upholstery. A statement piece for any living room. Solid wood frame.', category: 'furniture', imageId: 'mid-century-chair', ownerId: 'user2' },
+  { id: '7', name: 'Floral Summer Dress', description: 'A light and airy floral summer dress, size M. Worn only a few times. Perfect for warm weather.', category: 'dress', imageId: 'summer-dress', ownerId: 'user3' },
+  { id: '8', name: 'Monstera Deliciosa Plant', description: 'A healthy, large Monstera Deliciosa (Swiss Cheese Plant) in a stylish ceramic pot. Easy to care for and a beautiful addition to any space.', category: 'furniture', imageId: 'house-plant', ownerId: 'user4' },
 ];
 
-export const categories = ['All', 'Electronics', 'Musical Instruments', 'Vehicles', 'Books', 'Home Goods', 'Furniture', 'Apparel', 'Garden'];
+export const categories = ['All', 'dress', 'electronics', 'book', 'furniture', 'vehicles'];
