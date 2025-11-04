@@ -17,27 +17,54 @@ export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-image');
 
   const searchQuery = searchParams.get('query') || '';
-  const [displayedItems, setDisplayedItems] = useState<Item[]>(allItems);
+  const categoryQuery = searchParams.get('category') || 'All';
+
+  const [displayedItems, setDisplayedItems] = useState<Item[]>([]);
   const [inputValue, setInputValue] = useState(searchQuery);
+  const [selectedCategory, setSelectedCategory] = useState(categoryQuery);
 
   useEffect(() => {
+    let filtered = allItems;
+
     if (searchQuery) {
-      const filtered = allItems.filter(item =>
+      filtered = filtered.filter(item =>
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.description.toLowerCase().includes(searchQuery.toLowerCase())
       );
-      setDisplayedItems(filtered);
-    } else {
-      setDisplayedItems(allItems);
     }
+
+    if (selectedCategory !== 'All') {
+      filtered = filtered.filter(item => item.category === selectedCategory);
+    }
+    
+    setDisplayedItems(filtered);
     setInputValue(searchQuery);
-  }, [searchQuery]);
+    setSelectedCategory(categoryQuery);
+
+  }, [searchQuery, categoryQuery, selectedCategory]);
 
   const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const newPath = inputValue ? `/?query=${encodeURIComponent(inputValue)}` : '/';
-    router.push(newPath);
+    updateUrlParams(inputValue, selectedCategory);
   };
+  
+  const handleCategoryClick = (category: string) => {
+    const newCategory = category === selectedCategory ? 'All' : category;
+    setSelectedCategory(newCategory);
+    updateUrlParams(inputValue, newCategory);
+  };
+
+  const updateUrlParams = (query: string, category: string) => {
+    const params = new URLSearchParams();
+    if (query) {
+      params.set('query', query);
+    }
+    if (category && category !== 'All') {
+      params.set('category', category);
+    }
+    router.push(`/?${params.toString()}`);
+  }
+
 
   return (
     <div className="flex flex-col">
@@ -89,7 +116,11 @@ export default function Home() {
           <div className="flex justify-center mb-8">
             <div className="flex flex-wrap gap-2 justify-center">
               {categories.map((category) => (
-                <Button key={category} variant={category === 'All' ? 'default' : 'outline'}>
+                <Button 
+                  key={category} 
+                  variant={selectedCategory === category ? 'default' : 'outline'}
+                  onClick={() => handleCategoryClick(category)}
+                >
                   {category}
                 </Button>
               ))}
@@ -102,7 +133,7 @@ export default function Home() {
               ))
             ) : (
               <p className="col-span-full text-center text-muted-foreground">
-                No items found matching your search.
+                No items found.
               </p>
             )}
           </div>
