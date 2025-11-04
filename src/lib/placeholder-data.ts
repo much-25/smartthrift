@@ -67,6 +67,7 @@ export const items: Item[] = [
   { id: '5', name: 'Maths Textbook', description: 'Second year university mathematics textbook. Covers calculus and linear algebra.', category: 'book', imageId: 'maths-textbook', ownerId: 'user4' },
   { id: '6', name: 'Mid-Century Armchair', description: 'An iconic mid-century modern armchair with original upholstery. A statement piece for any living room. Solid wood frame.', category: 'furniture', imageId: 'mid-century-chair', ownerId: 'user2' },
   { id: '7', name: 'Floral Summer Dress', description: 'A light and airy floral summer dress, size M. Worn only a few times. Perfect for warm weather.', category: 'dress', imageId: 'summer-dress', ownerId: 'user3' },
+  { id: '8', name: 'House Plant', description: 'A healthy, low-maintenance house plant in a stylish ceramic pot. Adds a touch of green to any room.', category: 'other', imageId: 'house-plant', ownerId: 'user1' },
 ];
 
-export const categories = ['All', 'dress', 'electronics', 'book', 'furniture', 'vehicles'];
+export const categories = ['All', 'dress', 'electronics', 'book', 'furniture', 'vehicles', 'other'];

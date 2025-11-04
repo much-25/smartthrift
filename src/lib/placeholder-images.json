@@ -33,7 +33,7 @@
     {
       "id": "mid-century-chair",
       "description": "A mid-century modern armchair.",
-      "imageUrl": "https://images.unsplash.com/photo-1592496753547-4f0ca90effde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcm1jaGFpcnxlbnwwfHx8fDE3NjIyNzE4MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1592496753547-4f0ca90effde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcm1jaGFpcnxlbnwwfHx8fDE3NjIyNzE4MjV8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "armchair"
     },
     {
@@ -63,7 +63,7 @@
     {
       "id": "user-avatar-3",
       "description": "Portrait of a person.",
-      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjIxODcyNzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjIxODcyNzB8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
