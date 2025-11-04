@@ -44,10 +44,10 @@ const refineBarterSuggestionsPrompt = ai.definePrompt({
   prompt: `You are an expert in refining barter suggestions to improve relevance based on user preferences.
 
       The initial barter suggestions are as follows:
-      {{initialSuggestions}}
+      {{{initialSuggestions}}}
 
       The user wants to refine the suggestions based on the following query:
-      {{refinementQuery}}
+      {{{refinementQuery}}}
 
       Based on the user's query, refine the initial suggestions to only include the most relevant options. Be concise.
       Refined Suggestions:`,

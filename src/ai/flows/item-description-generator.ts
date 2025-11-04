@@ -5,7 +5,7 @@
  *
  * - generateItemDescription - Generates a detailed item description.
  * - ItemDescriptionInput - The input type for the generateItemDescription function.
- * - ItemDescriptionOutput - The return type for the generateItemDescription function.
+ * - ItemDescriptionOutput - The return type for the generateItem-description-generator function.
  */
 
 import {ai} from '@/ai/genkit';
